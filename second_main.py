@@ -9,7 +9,6 @@ import time
 import json
 from tensorflow.keras.models import load_model
 
-# --- CONFIGURARE ȘI ÎNCĂRCARE DATE ---
 MODEL_PATH = 'traffic_sign_model.h5'
 FEEDBACK_DIR = 'feedback_data'
 CLASSES_JSON = 'classes.json'
@@ -43,7 +42,6 @@ def save_classes(classes_dict):
 CLASSES_DICT = load_classes()
 model = load_model(MODEL_PATH)
 
-# --- APLICAȚIA ---
 class TrafficSignApp:
     def __init__(self, root):
         self.root = root
@@ -144,7 +142,6 @@ class TrafficSignApp:
         x1, y1 = int(self.start_x / self.scale), int(self.start_y / self.scale)
         x2, y2 = int(event.x / self.scale), int(event.y / self.scale)
         x1, x2, y1, y2 = min(x1, x2), max(x1, x2), min(y1, y2), max(y1, y2)
-        # Folosim bgr-ul original fără desenele verzi pentru crop
         self.current_crop = cv2.cvtColor(self.orig_bgr[y1:y2, x1:x2], cv2.COLOR_BGR2RGB)
         
         if self.current_crop.size > 0:
